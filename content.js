@@ -38,6 +38,42 @@ function showBar() {
   return true;
 }
 
+// Admin: keep the left navigation expanded. Shopify persists the collapsed state per store + user
+// in localStorage ("user-scoped-storage:<shop>:<user>:admin-next-navigation-condensed") and
+// mirrors it as data-nav-condensed on <html>.
+if (location.hostname === "admin.shopify.com") {
+  const CONDENSED_KEY = /:admin-next-navigation-condensed$/;
+
+  // Returns true if any store had the collapsed state saved
+  const clearSavedCondensed = () => {
+    let changed = false;
+    Object.keys(localStorage).forEach((key) => {
+      if (CONDENSED_KEY.test(key) && localStorage.getItem(key) === "true") {
+        localStorage.setItem(key, "false");
+        changed = true;
+      }
+    });
+    return changed;
+  };
+
+  const style = document.createElement("style");
+  style.textContent = 'button[aria-label="Collapse navigation"] { display: none !important; }';
+  document.documentElement.appendChild(style);
+
+  // Only expand when the collapse was saved (user/shortcut), so we never fight
+  // a collapse Shopify forces on narrow viewports
+  const keepExpanded = () => {
+    if (!document.documentElement.hasAttribute("data-nav-condensed")) return;
+    if (!clearSavedCondensed()) return;
+    document.querySelector('button[aria-label="Expand navigation"]')?.click();
+  };
+  keepExpanded();
+  new MutationObserver(keepExpanded).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-nav-condensed"],
+  });
+}
+
 // Listen for messages from popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "getStatus") {

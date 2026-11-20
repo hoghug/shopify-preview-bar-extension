@@ -23,3 +23,7 @@ A Chrome extension that adds a handy toolbar menu to any Shopify storefront. Tog
    - **Edit This Page** — open the current page in the theme editor
    - **Quick Links** — jump to Admin, Themes, Theme Editor, Content, Metaobjects, or Products
 4. Click the gear icon to customize which shortcuts appear and their order
+
+## Shopify admin
+
+- **Always-expanded sidebar** — the admin navigation never collapses. The collapse button is hidden, and any store saved as collapsed is expanded on load
