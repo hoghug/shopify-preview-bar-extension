@@ -1,4 +1,4 @@
-# Shopify Store Shortcuts
+# ShopDev Helper
 
 A Chrome extension that adds a handy toolbar menu to any Shopify storefront. Toggle the theme preview bar, jump straight to admin pages (Themes, Content, Metaobjects, Products, and more), open the theme editor for the page you're viewing, and copy the current theme ID — all from a single popup. Every shortcut can be shown, hidden, or reordered in the built-in settings panel.
 
@@ -11,7 +11,7 @@ A Chrome extension that adds a handy toolbar menu to any Shopify storefront. Tog
 5. Select the root folder of this project (the one containing `manifest.json`)
 6. The extension icon (eye) will appear in your toolbar
 
-> If the icon isn't visible, click the puzzle piece icon in the Chrome toolbar and pin **Shopify Store Shortcuts**.
+> If the icon isn't visible, click the puzzle piece icon in the Chrome toolbar and pin **ShopDev Helper**.
 
 ## Usage
 
@@ -27,3 +27,11 @@ A Chrome extension that adds a handy toolbar menu to any Shopify storefront. Tog
 ## Shopify admin
 
 - **Always-expanded sidebar** — the admin navigation never collapses. The collapse button is hidden, and any store saved as collapsed is expanded on load
+
+## Publishing to the Chrome Web Store
+
+1. Bump `version` in `manifest.json` (every upload needs a higher version)
+2. Run `./package.sh`. It creates `dist/shopdev-helper-<version>.zip`
+3. In the [Developer Dashboard](https://chrome.google.com/webstore/devconsole), open the item, go to **Package → Upload new package**, then **Submit for review**
+
+> `package.sh` lists the extension's files explicitly. If you add a new script or asset, add it there too.
